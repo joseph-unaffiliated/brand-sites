@@ -44,6 +44,11 @@
   background: var(--surface, #e8e6e1);
 }
 
+/* Custom aspect ratio (e.g. portrait photo): aspect-ratio is set inline from config. */
+.heroMediaCustom {
+  max-width: min(100%, 480px);
+}
+
 .heroDisclaimer {
   position: absolute;
   left: 50%;

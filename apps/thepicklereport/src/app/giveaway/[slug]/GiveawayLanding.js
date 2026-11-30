@@ -96,7 +96,10 @@ export default function GiveawayLanding({ giveaway }) {
   const signedIn = isSubscribed || hasReaderAuth;
   const intro = giveaway.intro?.length ? giveaway.intro : [giveaway.prizeBody];
   const allSteps = giveaway.howToEnter || [];
-  const steps = signedIn ? allSteps.slice(1) : allSteps;
+  const steps = signedIn
+    ? giveaway.howToEnterSignedIn || allSteps.slice(1)
+    : allSteps;
+  const prizeHeading = giveaway.prizeItemsHeading ?? "What’s included?";
   const socialLinks = giveaway.socialLinks || [];
   const previewEntered = searchParams.get("preview") === "entered";
   const alreadyEntered = previewEntered || entryCheck === "entered";
@@ -254,7 +257,10 @@ export default function GiveawayLanding({ giveaway }) {
           <p className={styles.statusNote}>This draw has closed.</p>
         )}
         {giveaway.heroImage ? (
-          <figure className={styles.heroMedia}>
+          <figure
+            className={`${styles.heroMedia} ${giveaway.heroAspectRatio ? styles.heroMediaCustom : ""}`}
+            style={giveaway.heroAspectRatio ? { aspectRatio: giveaway.heroAspectRatio } : undefined}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element -- local giveaway asset; swap file in public/ */}
             <img
               src={giveaway.heroImage}
@@ -277,7 +283,7 @@ export default function GiveawayLanding({ giveaway }) {
 
         {giveaway.prizeItems?.length ? (
           <div className={styles.prizeItems}>
-            <h2>{giveaway.prizeItemsHeading || "What’s included?"}</h2>
+            {prizeHeading ? <h2>{prizeHeading}</h2> : null}
             <ul>
               {giveaway.prizeItems.map((item) => (
                 <li key={item}>{item}</li>
@@ -285,6 +291,10 @@ export default function GiveawayLanding({ giveaway }) {
             </ul>
           </div>
         ) : null}
+
+        {(giveaway.introAfterPrize || []).map((paragraph, i) =>
+          renderIntroParagraph(paragraph, `intro-after-${i}`),
+        )}
 
         {alreadyEntered ? (
           <div className={`${styles.howToEnter} ${styles.entered}`}>

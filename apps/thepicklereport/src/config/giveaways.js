@@ -12,7 +12,9 @@
  *   introEmphasis?: string;
  *   prizeItems?: string[];
  *   prizeItemsHeading?: string;
+ *   introAfterPrize?: string[];
  *   howToEnter?: string[];
+ *   howToEnterSignedIn?: string[];
  *   socialHtml?: string;
  *   socialLinks?: { label: string; href: string }[];
  *   closing?: string[];
@@ -32,9 +34,17 @@
  *   heroImage?: string;
  *   heroImageAlt?: string;
  *   heroDisclaimer?: string;
+ *   heroAspectRatio?: string;
  *   photoHeadline?: string;
  *   listed?: boolean;
  * }} GiveawayConfig
+ *
+ * `introAfterPrize`: paragraphs rendered after the `prizeItems` list (before "How to enter").
+ * `prizeItemsHeading`: set to "" to hide the heading; omit for the default "What’s included?".
+ * `howToEnter`: when `howToEnterSignedIn` is omitted, signed-in readers see `howToEnter.slice(1)`
+ *   (the first step is assumed to be the subscribe step). Set `howToEnterSignedIn` to override.
+ * `heroAspectRatio`: CSS aspect-ratio for the hero crop, e.g. "4 / 5" for a portrait photo.
+ *   Omit for the default 3 / 2 landscape crop.
  *
  * `listed: true` puts the campaign in sitemap, robots, and profile promo.
  * Omit or `false` = unlisted: URLs and emails still work; crawlers and nav do not.
@@ -42,6 +52,62 @@
 
 /** @type {GiveawayConfig[]} */
 export const GIVEAWAYS = [
+  {
+    slug: "kaylinandkaylin",
+    title: "Kaylin and Kaylin",
+    prizeHeadline: "Win a ‘For the Love of Pickles’ Prize Pack!",
+    prizeBody:
+      "The Pickle Report is teaming up with the cult-favorite LA pickle brand, Kaylin + Kaylin, to give away an exclusive prize pack: the cookbook For the Love of Pickles, an adorable pickle plushie, a pickle tote, and 4 jars of pickles.",
+    intro: [
+      "The Pickle Report is teaming up with the cult-favorite LA pickle brand, Kaylin + Kaylin, to give away an exclusive prize pack, which includes:",
+    ],
+    prizeItemsHeading: "",
+    prizeItems: [
+      "“For the Love of Pickles: Easy-to-Make Food and Drink Recipes with Every Part of the Pickle!” From the founder of the iconic Kaylin + Kaylin’s pickles, Scott Kaylin pushes pickles way beyond sandwich duty with crowd-pleasing classics, creative twists, and a few sweet surprises.",
+      "Adorable Pickle Plushie",
+      "Pickle Tote",
+      "4 Jars of Pickles",
+    ],
+    introAfterPrize: [
+      "*gasp* we know, it’s too good to be true. Whether you’re a pickle maker, a pickle lover, or simply pickle-curious, this book is packed with delicious ways to enjoy every part of the pickle. 💚",
+    ],
+    howToEnter: [
+      "Click the link below",
+      "Enter for a chance to win - this will also sign you up for our weekly newsletter",
+      "Pray to the pickle gods",
+    ],
+    howToEnterSignedIn: [
+      "Click the button below to enter for a chance to win",
+      "Pray to the pickle gods",
+    ],
+    closing: [
+      "Enter for your chance to win and bring even more pickled goodness into your kitchen.",
+      "Good luck, pickle lovers!",
+    ],
+    rulesText:
+      "One entry per person / email. Once you submit, you’ll get a personal link to refer friends for additional tickets. Void where prohibited. Winner announced by email after the draw.",
+    // TEMP (production test, 2026-11-30): opened early so the entry flow is live.
+    // Revert to "2026-12-03T05:00:00.000Z" (Dec 3 12:00am ET) before the public start.
+    startsAt: "2026-11-30T12:00:00.000Z",
+    // Dec 18 11:59:59pm ET (EST = UTC-5).
+    drawAt: "2026-12-19T04:59:59.000Z",
+    endsAt: "2026-12-19T04:59:59.000Z",
+    seoTitle: "Win a ‘For the Love of Pickles’ Prize Pack | The Pickle Report",
+    seoDescription:
+      "Enter The Pickle Report × Kaylin + Kaylin giveaway for a chance to win a ‘For the Love of Pickles’ prize pack: the cookbook, a pickle plushie, a pickle tote, and 4 jars of pickles. Subscribe to enter.",
+    successHeadline: "You’re entered in the draw!",
+    successBodyNew:
+      "Thanks for subscribing — you’ve been entered to win a ‘For the Love of Pickles’ prize pack.",
+    successBodyExisting:
+      "You’re entered to win a ‘For the Love of Pickles’ prize pack.",
+    ctaSubscribeLabel: "Subscribe and Enter",
+    ctaEnterLabel: "Enter to win",
+    heroImage: "/giveaway/kaylinandkaylin.jpg",
+    heroImageAlt:
+      "The ‘For the Love of Pickles’ cookbook propped on four jars of Kaylin + Kaylin pickles beside a pickle plushie ornament and a green-and-white Kaylin + Kaylin tote bag, decorated with gold tinsel and tiny wrapped gifts",
+    heroAspectRatio: "4 / 5",
+    listed: false,
+  },
   {
     slug: "diy-pickle-party-pack",
     title: "Win a DIY Pickle Party Pack",

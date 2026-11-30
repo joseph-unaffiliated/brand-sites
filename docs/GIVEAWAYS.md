@@ -4,6 +4,21 @@ First-party giveaway attribution uses `?ref=CODE` on marketing URLs and magic `P
 
 Campaign copy/dates live in `apps/thepicklereport/src/config/giveaways.js` (Sanity deferred).
 
+## Adding a new campaign
+
+Pages (`/giveaway/[slug]`, `/giveaway/[slug]/entered`) and magic `POST /api/giveaway` are slug-generic. **No magic deploy is needed** — magic accepts any slug and does not check dates or `listed`, so a typo in the slug silently creates orphan entries. Copy the slug exactly everywhere.
+
+1. **Hero image** → `apps/thepicklereport/public/giveaway/{slug}.jpg` (aim for well under 500 KB). For a portrait photo set `heroAspectRatio: "4 / 5"` on the campaign; the default hero crop is landscape 3 / 2.
+2. **TPR config** → add an object **at the top** of `GIVEAWAYS` in `apps/thepicklereport/src/config/giveaways.js` (newest first; `getCurrentOrUpcoming()` picks the first live entry). Start with `listed: false`.
+   - Dates are ISO UTC. Convert from Eastern: EST (Nov–Mar) is UTC-5, EDT (Mar–Nov) is UTC-4. `endsAt` closes the page; `drawAt` drives the "N days remain" line, so keep them equal unless the draw is intentionally later.
+   - `howToEnter[0]` is treated as the subscribe step and hidden from signed-in readers unless `howToEnterSignedIn` is set.
+   - Optional layout fields: `prizeItems`, `prizeItemsHeading` (`""` hides it), `introAfterPrize`, `introEmphasis`, `heroDisclaimer`, `photoHeadline`, `socialLinks`.
+3. **Analytics mirror** → add the same slug to `GIVEAWAY_CAMPAIGNS` in `unaffiliated-analytics/src/lib/giveaway-campaigns.ts` (newest first; the Giveaway partners tool dropdown reads this list and defaults to the first entry). Keep `title` and `drawAt` in sync with TPR.
+4. **QA before launch** (unlisted pages are noindex but reachable): `/giveaway/{slug}`, `?preview=entered`, and `/giveaway/{slug}/entered?preview=1` (add `&existing=1` for the already-subscribed copy). Check the hero crop on mobile and desktop.
+5. **Go public** by setting `listed: true` (sitemap, robots, profile promo). Leave it `false` for email-only or partner-only campaigns.
+6. **Partners** → mint tracking links in the Giveaway partners tool (see below) once step 3 is deployed.
+7. **After the draw** → deactivate partner links. Entries and codes stay in BigQuery keyed by slug; keep the config entry so stats and old links keep working.
+
 ## Unlisted vs public
 
 Set `listed: true` on a campaign to put it in the sitemap, allow `/giveaway` in robots.txt, and show an “Enter …” promo on profile for people who have not entered.
