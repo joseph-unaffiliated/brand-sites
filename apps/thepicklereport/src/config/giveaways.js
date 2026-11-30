@@ -10,7 +10,7 @@
  *   prizeBody: string;
  *   intro?: string[];
  *   introEmphasis?: string;
- *   prizeItems?: string[];
+ *   prizeItems?: (string | { title: string; subtext?: string })[];
  *   prizeItemsHeading?: string;
  *   introAfterPrize?: string[];
  *   howToEnter?: string[];
@@ -63,7 +63,12 @@ export const GIVEAWAYS = [
     ],
     prizeItemsHeading: "",
     prizeItems: [
-      "“For the Love of Pickles: Easy-to-Make Food and Drink Recipes with Every Part of the Pickle!” From the founder of the iconic Kaylin + Kaylin’s pickles, Scott Kaylin pushes pickles way beyond sandwich duty with crowd-pleasing classics, creative twists, and a few sweet surprises.",
+      {
+        title:
+          "“For the Love of Pickles: Easy-to-Make Food and Drink Recipes with Every Part of the Pickle!”",
+        subtext:
+          "From the founder of the iconic Kaylin + Kaylin’s pickles, Scott Kaylin pushes pickles way beyond sandwich duty with crowd-pleasing classics, creative twists, and a few sweet surprises.",
+      },
       "Adorable Pickle Plushie",
       "Pickle Tote",
       "4 Jars of Pickles",
@@ -72,8 +77,7 @@ export const GIVEAWAYS = [
       "*gasp* we know, it’s too good to be true. Whether you’re a pickle maker, a pickle lover, or simply pickle-curious, this book is packed with delicious ways to enjoy every part of the pickle. 💚",
     ],
     howToEnter: [
-      "Click the link below",
-      "Enter for a chance to win - this will also sign you up for our weekly newsletter",
+      "Enter your email below - this will also sign you up for our weekly newsletter",
       "Pray to the pickle gods",
     ],
     howToEnterSignedIn: [

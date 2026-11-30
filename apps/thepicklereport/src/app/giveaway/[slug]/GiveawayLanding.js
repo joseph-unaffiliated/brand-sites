@@ -161,18 +161,25 @@ export default function GiveawayLanding({ giveaway }) {
     };
   }, [giveaway.slug, previewEntered, hasReaderAuth]);
 
-  function renderIntroParagraph(text, key) {
+  /** Inline emphasis: `*text*` renders bold; `introEmphasis` (if set) is bolded too. */
+  function renderInline(text) {
     const mark = giveaway.introEmphasis;
-    if (!mark) return <p key={key}>{text}</p>;
-    const at = text.indexOf(mark);
-    if (at === -1) return <p key={key}>{text}</p>;
-    return (
-      <p key={key}>
-        {text.slice(0, at)}
-        <strong>{mark}</strong>
-        {text.slice(at + mark.length)}
-      </p>
-    );
+    return text.split(/(\*[^*]+\*)/g).map((part, i) => {
+      if (/^\*[^*]+\*$/.test(part)) return <strong key={i}>{part.slice(1, -1)}</strong>;
+      const at = mark ? part.indexOf(mark) : -1;
+      if (at === -1) return part;
+      return (
+        <span key={i}>
+          {part.slice(0, at)}
+          <strong>{mark}</strong>
+          {part.slice(at + mark.length)}
+        </span>
+      );
+    });
+  }
+
+  function renderIntroParagraph(text, key) {
+    return <p key={key}>{renderInline(text)}</p>;
   }
 
   async function copyShare() {
@@ -285,9 +292,17 @@ export default function GiveawayLanding({ giveaway }) {
           <div className={styles.prizeItems}>
             {prizeHeading ? <h2>{prizeHeading}</h2> : null}
             <ul>
-              {giveaway.prizeItems.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
+              {giveaway.prizeItems.map((item) => {
+                const entry = typeof item === "string" ? { title: item } : item;
+                return (
+                  <li key={entry.title}>
+                    {entry.title}
+                    {entry.subtext ? (
+                      <p className={styles.prizeItemSubtext}>{entry.subtext}</p>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ) : null}
@@ -370,6 +385,13 @@ export default function GiveawayLanding({ giveaway }) {
                       </button>
                     </form>
                   )}
+                  {!canOneClickEnter && !(!sessionReady && isSubscribed) ? (
+                    <p className={styles.terms}>
+                      By entering your email you agree to our{" "}
+                      <Link href="/terms">Terms</Link> and{" "}
+                      <Link href="/privacy">Privacy</Link>.
+                    </p>
+                  ) : null}
                   {error && <p className={styles.error}>{error}</p>}
                 </div>
               )}
